@@ -23,7 +23,7 @@ public:
 	void SetAmbientVolume(float Value);
 
 	UFUNCTION(BlueprintCallable, Category = "Options")
-	void SetVoiceVolume(float Value);
+	void SetMasterVolume(float Value);
 
 	UFUNCTION(BlueprintCallable, Category = "Options")
 	void SetQualityLevel(int32 Index);
@@ -46,7 +46,7 @@ protected:
 	TObjectPtr<USlider> AmbientSlider;
 
 	UPROPERTY(meta = (BindWidget))
-	TObjectPtr<USlider> VoiceSlider;
+	TObjectPtr<USlider> MasterSlider;
 
 	UPROPERTY(meta = (BindWidget))
 	TObjectPtr<UOptionSelector> QualitySelector;
@@ -67,7 +67,7 @@ protected:
 	TObjectPtr<USoundClass> AmbientSoundClass;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Options|Audio")
-	TObjectPtr<USoundClass> VoiceSoundClass;
+	TObjectPtr<USoundClass> MasterSoundClass;
 
 	// Implement in WBP_Options to close/hide the panel.
 	UFUNCTION(BlueprintImplementableEvent, Category = "Options")
@@ -79,7 +79,7 @@ private:
 	UFUNCTION()
 	void HandleAmbientChanged(float Value) { SetAmbientVolume(Value); }
 	UFUNCTION()
-	void HandleVoiceChanged(float Value) { SetVoiceVolume(Value); }
+	void HandleMasterChanged(float Value) { SetMasterVolume(Value); }
 	UFUNCTION()
 	void HandleQualityChanged(int32 Index) { SetQualityLevel(Index); }
 	UFUNCTION()

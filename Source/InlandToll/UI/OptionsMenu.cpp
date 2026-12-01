@@ -12,7 +12,7 @@ namespace
 	const TCHAR* AudioSection = TEXT("InlandToll.Audio");
 	const TCHAR* SFXKey = TEXT("SFXVolume");
 	const TCHAR* AmbientKey = TEXT("AmbientVolume");
-	const TCHAR* VoiceKey = TEXT("VoiceVolume");
+	const TCHAR* MasterKey = TEXT("MasterVolume");
 	constexpr int32 QualityLevels = 4;
 }
 
@@ -22,7 +22,7 @@ void UOptionsMenu::NativeOnInitialized()
 
 	if (SFXSlider) SFXSlider->OnValueChanged.AddDynamic(this, &UOptionsMenu::HandleSFXChanged);
 	if (AmbientSlider) AmbientSlider->OnValueChanged.AddDynamic(this, &UOptionsMenu::HandleAmbientChanged);
-	if (VoiceSlider) VoiceSlider->OnValueChanged.AddDynamic(this, &UOptionsMenu::HandleVoiceChanged);
+	if (MasterSlider) MasterSlider->OnValueChanged.AddDynamic(this, &UOptionsMenu::HandleMasterChanged);
 	if (QualitySelector) QualitySelector->OnSelectionChanged.AddDynamic(this, &UOptionsMenu::HandleQualityChanged);
 	if (ResolutionSelector) ResolutionSelector->OnSelectionChanged.AddDynamic(this, &UOptionsMenu::HandleResolutionChanged);
 	if (ApplyButton) ApplyButton->OnClicked.AddDynamic(this, &UOptionsMenu::HandleApply);
@@ -35,7 +35,7 @@ void UOptionsMenu::NativeConstruct()
 
 	LoadVolume(SFXSoundClass, SFXKey, SFXSlider);
 	LoadVolume(AmbientSoundClass, AmbientKey, AmbientSlider);
-	LoadVolume(VoiceSoundClass, VoiceKey, VoiceSlider);
+	LoadVolume(MasterSoundClass, MasterKey, MasterSlider);
 
 	UGameUserSettings* Settings = UGameUserSettings::GetGameUserSettings();
 	if (!Settings)
@@ -98,7 +98,7 @@ void UOptionsMenu::LoadVolume(USoundClass* SoundClass, const TCHAR* Key, USlider
 
 void UOptionsMenu::SetSFXVolume(float Value) { SetClassVolume(SFXSoundClass, Value); }
 void UOptionsMenu::SetAmbientVolume(float Value) { SetClassVolume(AmbientSoundClass, Value); }
-void UOptionsMenu::SetVoiceVolume(float Value) { SetClassVolume(VoiceSoundClass, Value); }
+void UOptionsMenu::SetMasterVolume(float Value) { SetClassVolume(MasterSoundClass, Value); }
 
 void UOptionsMenu::SetQualityLevel(int32 Index)
 {
@@ -124,7 +124,7 @@ void UOptionsMenu::ApplyAndSave()
 	{
 		GConfig->SetFloat(AudioSection, SFXKey, GetClassVolume(SFXSoundClass), GGameUserSettingsIni);
 		GConfig->SetFloat(AudioSection, AmbientKey, GetClassVolume(AmbientSoundClass), GGameUserSettingsIni);
-		GConfig->SetFloat(AudioSection, VoiceKey, GetClassVolume(VoiceSoundClass), GGameUserSettingsIni);
+		GConfig->SetFloat(AudioSection, MasterKey, GetClassVolume(MasterSoundClass), GGameUserSettingsIni);
 		GConfig->Flush(false, GGameUserSettingsIni);
 	}
 	if (UGameUserSettings* Settings = UGameUserSettings::GetGameUserSettings())
