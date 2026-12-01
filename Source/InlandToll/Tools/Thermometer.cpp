@@ -111,7 +111,7 @@ void AThermometer::UpdateTargetTemperature()
 			if (LaserBeam && LaserStartPosition)
 			{
 				LaserBeam->SetVectorParameter(FName("BeamStart"), LaserStartPosition->GetComponentLocation());
-				LaserBeam->SetVectorParameter(FName("BeamEnd"), HitLocation);
+				LaserBeam->SetVectorParameter(FName("BeamEnd"), TraceEnd);
 			}
 		}
 		else
