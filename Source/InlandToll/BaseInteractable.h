@@ -19,6 +19,9 @@ class INLANDTOLL_API ABaseInteractable : public AActor
 {
 	GENERATED_BODY()
 	
+private:
+	FName OverlayIntensityKeyword = TEXT("OverlayIntensity");
+
 public:	
 	// Sets default values for this actor's properties
 	ABaseInteractable();
@@ -28,9 +31,6 @@ public:
 
 	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Components")
 	UStaticMeshComponent* MeshComp;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Highlight")
-	TObjectPtr<UMaterialInterface> OutlineOverlayMaterial;
 
 	UPROPERTY(EditAnywhere, Category = "Prompt Data")
 	FInteractionPromptData InteractionPromptData;

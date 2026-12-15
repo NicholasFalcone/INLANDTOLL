@@ -16,12 +16,6 @@ ABaseInteractable::ABaseInteractable()
 	MeshComp->SetMobility(EComponentMobility::Movable);
 	RootComponent = MeshComp;
 
-	static ConstructorHelpers::FObjectFinder<UMaterialInterface> OutlineMat(TEXT("/Game/Materials/M_Outline.M_Outline"));
-	if (OutlineMat.Succeeded())
-	{
-		OutlineOverlayMaterial = OutlineMat.Object;
-	}
-
 	// 3. Creo e configuro il WidgetComponent
 	// Note: CreateDefaultSubobject must be called in the Constructor, not in BeginPlay.
 	// You will need to declare 'class UWidgetComponent* InteractionWidget;' in your header file.
@@ -114,7 +108,7 @@ void ABaseInteractable::OnHighlight()
 	InteractionWidgetComp->SetVisibility(true);
 	if (bUseOutlineMaterial && MeshComp)
 	{
-		MeshComp->SetOverlayMaterial(OutlineOverlayMaterial);
+		MeshComp->SetScalarParameterValueOnMaterials(OverlayIntensityKeyword, 1.0f);
 	}
 }
 
@@ -124,7 +118,7 @@ void ABaseInteractable::OnUnhighlight()
 	InteractionWidgetComp->SetVisibility(false);
 	if (bUseOutlineMaterial && MeshComp)
 	{
-		MeshComp->SetOverlayMaterial(nullptr);
+		MeshComp->SetScalarParameterValueOnMaterials(OverlayIntensityKeyword, 0.0f);
 	}
 }
 
