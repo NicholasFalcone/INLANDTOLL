@@ -26,7 +26,7 @@ public:
 	int32 SheetScore = 0;
 
 public:
-	void UpdateAnomaly(const UAnomalyData* currentInspectionData);
+	bool UpdateAnomaly(const UAnomalyData* currentInspectionData);
 
 	UFUNCTION(BlueprintImplementableEvent, Category = "Custom Events")
 	void CallUpdateAnomaly(const UAnomalyData* currentInspectionData);

@@ -5,6 +5,18 @@
 #include "AnomalyCheckRow.generated.h"
 
 USTRUCT(BlueprintType)
+struct INLANDTOLL_API FAnomalyCheckAnswer
+{
+    GENERATED_BODY()
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Anomaly Check Row")
+    FText Text;
+
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Anomaly Check Row")
+    int32 Weight = 0;
+};
+
+USTRUCT(BlueprintType)
 struct INLANDTOLL_API FAnomalyCheckRow
 {
     GENERATED_BODY()
@@ -14,19 +26,5 @@ public:
     FText rowSentence;
 
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Anomaly Check Row")
-    FText Answer1;
-    
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Anomaly Check Row")
-    FText Answer2;
-    
-    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Anomaly Check Row")
-    FText Answer3;
-
-    FAnomalyCheckRow()
-        : rowSentence(FText::GetEmpty())
-        , Answer1(FText::GetEmpty())
-        , Answer2(FText::GetEmpty())
-        , Answer3(FText::GetEmpty())
-    {}
-
+    TArray<FAnomalyCheckAnswer> Answers;
 };

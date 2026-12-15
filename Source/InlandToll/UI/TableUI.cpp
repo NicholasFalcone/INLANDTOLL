@@ -4,11 +4,17 @@
 #include "TableUI.h"
 
 
-void UTableUI::UpdateAnomaly(const UAnomalyData* currentInspectionData)
+bool UTableUI::UpdateAnomaly(const UAnomalyData* currentInspectionData)
 {
+    if (!currentInspectionData)
+    {
+        UE_LOG(LogTemp, Error, TEXT("Cannot update tablet: inspection data is unavailable."));
+        return false;
+    }
+
     bSheetCompiled = false;
-    // Call the Blueprint-implemented event to update the UI
     CallUpdateAnomaly(currentInspectionData);
+    return true;
 }
 
 void UTableUI::RemoveSheet()

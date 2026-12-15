@@ -92,8 +92,13 @@ bool UTabletComponent::UpdateAnomaly(const UAnomalyData* CurrentInspectionData)
         return false;
     }
 
+    const bool bHadSheet = bHasSheet;
     bHasSheet = true;
-    TabletWidget->UpdateAnomaly(CurrentInspectionData);
+    if (!TabletWidget->UpdateAnomaly(CurrentInspectionData))
+    {
+        bHasSheet = bHadSheet;
+        return false;
+    }
     UpdateWidgetVisibility();
     OnTabletUpdateAnomaly.Broadcast(true);
     return true;

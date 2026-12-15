@@ -31,6 +31,10 @@ public:
 	TArray<FST_DialogueLine> InspectionDialogueLines;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Anomaly Details")
 	TArray<FAnomalyCheckRow> AnomalyCheckRows;
+	
+    UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Anomaly Check Row")
+    int32 AnswerMaxScore = 0;
+
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Anomaly Details")
 	bool bIsDangerous = false;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Anomaly Details")
