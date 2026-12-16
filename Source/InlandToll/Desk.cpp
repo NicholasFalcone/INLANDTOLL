@@ -125,6 +125,8 @@ void ADesk::OnNewAnomalyButtonPressed()
         return;
     }
 
+    OnPoweron.Broadcast();
+
     InspectionManager->SpawnNextAnomaly();
     if (!InspectionManager->CurrentInspectionPayload)
     {

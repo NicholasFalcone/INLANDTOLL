@@ -21,6 +21,8 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnDailyInspectionCountChanged, int3
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnNextDayLoaded, int32, NewDayNumber);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnAnomalySheetRemoved, int32, Score);
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnPoweron);
+
 DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnPrintButtonPressed);
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FOnGameEnded, int32, Errors);
@@ -125,6 +127,9 @@ public:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "UI")
     TObjectPtr<UWidgetComponent> RightMonitor;
 
+	UPROPERTY(BlueprintAssignable, Category = "Custom Event")
+	FOnPoweron OnPoweron;
+    
 	UPROPERTY(BlueprintAssignable, Category = "Custom Event")
     FOnDailyInspectionLimitReached OnDailyInspectionLimitReached;
     UPROPERTY(BlueprintAssignable, Category = "Custom Event")
